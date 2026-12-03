@@ -23,6 +23,9 @@ Additional templates for the pre-release environment:
 - [Personal portfolio (Alex)](./pages/astro-portfolio/README.md)
 - [Documentation](./pages/starlight-docs/README.md)
 - [Data dashboard](./pages/echarts-dashboard/README.md)
+- [Next.js Hybrid Rendering](./pages/nextjs-hybrid/README.md)
+- [Astro Hybrid Rendering](./pages/astro-hybrid/README.md)
+- [Nuxt Hybrid Rendering](./pages/nuxt-hybrid/README.md)
 
 Each folder is a standalone project with its own `esa.jsonc`. Use its folder name as `TemplateName`.
 

@@ -1,0 +1,327 @@
+---
+import { Image } from "astro:assets";
+import staticArchitecture from "../assets/static-architecture.png";
+import Layout from "../layouts/Layout.astro";
+import { messages } from "../i18n/messages";
+
+export const prerender = false;
+
+const REMOTE_IMAGE_URL =
+  "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png";
+---
+
+<Layout titleKey="image.pageTitle">
+  <div class="space-y-8">
+    <header class="border-t-2 border-[var(--ink)] pt-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class="rounded-xs border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-[11px] font-medium text-sky-800"
+          data-i18n="image.badge"
+        >
+          {messages.en["image.badge"]}
+        </span>
+        <span class="font-mono text-xs text-[var(--ink-muted)]" data-i18n="image.endpointNote">
+          {messages.en["image.endpointNote"]}
+        </span>
+      </div>
+      <h1
+        class="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]"
+        data-i18n="image.title"
+      >
+        {messages.en["image.title"]}
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <span data-i18n="image.descPart1">{messages.en["image.descPart1"]}</span>{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          astro:assets
+        </code>{" "}
+        <span data-i18n="image.descPart2">{messages.en["image.descPart2"]}</span>{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          /_image
+        </code>{" "}
+        <span data-i18n="image.descPart3">{messages.en["image.descPart3"]}</span>{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          src/assets/
+        </code><span data-i18n="image.descPart4">{messages.en["image.descPart4"]}</span>{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          public/
+        </code><span data-i18n="image.descPart5">{messages.en["image.descPart5"]}</span>
+      </p>
+    </header>
+
+    <section class="grid gap-6 lg:grid-cols-3">
+      <article class="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span
+            class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+            data-i18n="image.card1.title"
+          >
+            {messages.en["image.card1.title"]}
+          </span>
+          <span class="rounded-xs border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+            remotePatterns
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          <span data-i18n="image.card1.desc1">{messages.en["image.card1.desc1"]}</span>{" "}
+          <code class="font-mono">image.remotePatterns</code><span data-i18n="image.card1.desc2">{messages.en["image.card1.desc2"]}</span>{" "}
+          <code class="font-mono">/_image</code><span data-i18n="image.card1.desc3">{messages.en["image.card1.desc3"]}</span>
+        </p>
+        <div class="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <Image
+            id="img-remote"
+            src={REMOTE_IMAGE_URL}
+            alt="Remote PNG image optimized by Astro"
+            width={502}
+            height={493}
+            format="webp"
+            quality={75}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="mt-auto pt-3" data-telemetry-for="img-remote">
+          <div class="space-y-1.5 rounded-xs border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono text-[11px]">
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]" data-i18n="image.telemetryDecoded">
+                {messages.en["image.telemetryDecoded"]}
+              </span>
+              <span data-role="natural" data-i18n="common.loading" class="text-[var(--ink)]">
+                {messages.en["common.loading"]}
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]" data-i18n="image.telemetryUrl">
+                {messages.en["image.telemetryUrl"]}
+              </span>
+              <a
+                data-role="url"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="min-w-0 truncate text-right text-[var(--accent)] no-underline hover:underline"
+              >
+                --
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span
+            class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+            data-i18n="image.card2.title"
+          >
+            {messages.en["image.card2.title"]}
+          </span>
+          <span class="rounded-xs border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+            src/assets/
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          <span data-i18n="image.card2.desc1">{messages.en["image.card2.desc1"]}</span>{" "}
+          <code class="font-mono">src/assets/static-architecture.png</code>{" "}
+          <span data-i18n="image.card2.desc2">{messages.en["image.card2.desc2"]}</span>{" "}
+          <code class="font-mono">/_astro/</code>{" "}
+          <span data-i18n="image.card2.desc3">{messages.en["image.card2.desc3"]}</span>
+        </p>
+        <div class="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <Image
+            id="img-static"
+            src={staticArchitecture}
+            alt="Statically imported architectural study optimized by Astro"
+            width={640}
+            height={400}
+            format="webp"
+            quality={75}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="mt-auto pt-3" data-telemetry-for="img-static">
+          <div class="space-y-1.5 rounded-xs border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono text-[11px]">
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]" data-i18n="image.telemetryDecoded">
+                {messages.en["image.telemetryDecoded"]}
+              </span>
+              <span data-role="natural" data-i18n="common.loading" class="text-[var(--ink)]">
+                {messages.en["common.loading"]}
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]" data-i18n="image.telemetryUrl">
+                {messages.en["image.telemetryUrl"]}
+              </span>
+              <a
+                data-role="url"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="min-w-0 truncate text-right text-[var(--accent)] no-underline hover:underline"
+              >
+                --
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span
+            class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+            data-i18n="image.card3.title"
+          >
+            {messages.en["image.card3.title"]}
+          </span>
+          <span class="rounded-xs border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+            public/
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          <span data-i18n="image.card3.desc1">{messages.en["image.card3.desc1"]}</span>{" "}
+          <code class="font-mono">/images/public-horizon.png</code>{" "}
+          <span data-i18n="image.card3.desc2">{messages.en["image.card3.desc2"]}</span>{" "}
+          <code class="font-mono">public/</code>{" "}
+          <span data-i18n="image.card3.desc3">{messages.en["image.card3.desc3"]}</span>{" "}
+          <code class="font-mono">/_image</code>{" "}
+          <span data-i18n="image.card3.desc4">{messages.en["image.card3.desc4"]}</span>
+        </p>
+        <div class="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <Image
+            id="img-relative"
+            src="/images/public-horizon.png"
+            alt="Public relative path horizon study served directly by Astro"
+            width={640}
+            height={400}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="mt-auto pt-3" data-telemetry-for="img-relative">
+          <div class="space-y-1.5 rounded-xs border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono text-[11px]">
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]" data-i18n="image.telemetryDecoded">
+                {messages.en["image.telemetryDecoded"]}
+              </span>
+              <span data-role="natural" data-i18n="common.loading" class="text-[var(--ink)]">
+                {messages.en["common.loading"]}
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]" data-i18n="image.telemetryUrl">
+                {messages.en["image.telemetryUrl"]}
+              </span>
+              <a
+                data-role="url"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="min-w-0 truncate text-right text-[var(--accent)] no-underline hover:underline"
+              >
+                --
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
+      <h2
+        class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+        data-i18n="image.matrixHeading"
+      >
+        {messages.en["image.matrixHeading"]}
+      </h2>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+              <th class="py-2 pr-4" data-i18n="image.colSourceType">{messages.en["image.colSourceType"]}</th>
+              <th class="py-2 pr-4" data-i18n="image.colInput">{messages.en["image.colInput"]}</th>
+              <th class="py-2 pr-4" data-i18n="image.colEndpoint">{messages.en["image.colEndpoint"]}</th>
+              <th class="py-2" data-i18n="image.colNotes">{messages.en["image.colNotes"]}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] text-[var(--ink-secondary)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-[var(--ink)]" data-i18n="image.row1.source">
+                {messages.en["image.row1.source"]}
+              </td>
+              <td class="py-2.5 pr-4 font-mono">zos.alipayobjects.com/...</td>
+              <td class="py-2.5 pr-4 font-mono">/_image</td>
+              <td class="py-2.5" data-i18n="image.row1.notes">{messages.en["image.row1.notes"]}</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-[var(--ink)]" data-i18n="image.row2.source">
+                {messages.en["image.row2.source"]}
+              </td>
+              <td class="py-2.5 pr-4 font-mono">src/assets/static-architecture.png</td>
+              <td class="py-2.5 pr-4 font-mono">/_image</td>
+              <td class="py-2.5" data-i18n="image.row2.notes">{messages.en["image.row2.notes"]}</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-[var(--ink)]" data-i18n="image.row3.source">
+                {messages.en["image.row3.source"]}
+              </td>
+              <td class="py-2.5 pr-4 font-mono">/images/public-horizon.png</td>
+              <td class="py-2.5 pr-4 font-mono" data-i18n="image.row3.endpoint">
+                {messages.en["image.row3.endpoint"]}
+              </td>
+              <td class="py-2.5" data-i18n="image.row3.notes">{messages.en["image.row3.notes"]}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const boxes = document.querySelectorAll<HTMLElement>("[data-telemetry-for]");
+    for (const box of boxes) {
+      const id = box.dataset.telemetryFor;
+      if (!id) continue;
+      const img = document.getElementById(id) as HTMLImageElement | null;
+      const naturalEl = box.querySelector<HTMLElement>('[data-role="natural"]');
+      const urlEl = box.querySelector<HTMLAnchorElement>('[data-role="url"]');
+      if (!img) continue;
+
+      const update = () => {
+        const raw = img.currentSrc || img.getAttribute("src") || "";
+        let display = raw;
+        try {
+          const parsed = new URL(raw, window.location.origin);
+          if (parsed.origin === window.location.origin) {
+            display = `${parsed.pathname}${parsed.search}`;
+          }
+        } catch {
+          // Keep raw
+        }
+        if (naturalEl) {
+          if (img.naturalWidth > 0) {
+            naturalEl.removeAttribute("data-i18n");
+            naturalEl.textContent = `${img.naturalWidth} × ${img.naturalHeight}px`;
+          } else {
+            naturalEl.setAttribute("data-i18n", "common.failed");
+            naturalEl.textContent = window.__esaI18n?.t("common.failed") ?? "Failed";
+          }
+        }
+        if (urlEl) {
+          urlEl.textContent = display;
+          urlEl.href = display;
+          urlEl.title = display;
+        }
+      };
+
+      if (img.complete && img.naturalWidth > 0) {
+        update();
+      } else {
+        img.addEventListener("load", update);
+        img.addEventListener("error", update);
+      }
+    }
+  </script>
+</Layout>

@@ -1,0 +1,199 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { messages } from "../i18n/messages";
+
+export const prerender = false;
+
+const REVALIDATE_SECONDS = 10;
+const STALE_WINDOW_SECONDS = 60;
+const cacheControl = `public, s-maxage=${REVALIDATE_SECONDS}, stale-while-revalidate=${STALE_WINDOW_SECONDS}`;
+
+Astro.response.headers.set("Cache-Control", cacheControl);
+Astro.response.headers.set("CDN-Cache-Control", cacheControl);
+
+const generatedAt = new Date().toISOString();
+const generationId = crypto.randomUUID().slice(0, 8);
+---
+
+<Layout titleKey="isr.pageTitle">
+  <div class="space-y-8">
+    <header class="border-t-2 border-[var(--ink)] pt-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class="rounded-xs border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800"
+          data-i18n="isr.badge"
+        >
+          {messages.en["isr.badge"]}
+        </span>
+        <span class="font-mono text-xs text-[var(--ink-muted)]">
+          {cacheControl}
+        </span>
+      </div>
+      <h1
+        class="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]"
+        data-i18n="isr.title"
+      >
+        {messages.en["isr.title"]}
+      </h1>
+      <p
+        class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]"
+        data-i18n="isr.description"
+      >
+        {messages.en["isr.description"]}
+      </p>
+    </header>
+
+    <section class="grid gap-4 sm:grid-cols-3">
+      <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="isr.cachedSnapshot"
+        >
+          {messages.en["isr.cachedSnapshot"]}
+        </div>
+        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
+          {generatedAt}
+        </div>
+      </div>
+      <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="isr.generationId"
+        >
+          {messages.en["isr.generationId"]}
+        </div>
+        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
+          {generationId}
+        </div>
+      </div>
+      <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="isr.sharedCacheTtl"
+        >
+          {messages.en["isr.sharedCacheTtl"]}
+        </div>
+        <div
+          class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]"
+          data-i18n="isr.sharedCacheTtlValue"
+        >
+          {messages.en["isr.sharedCacheTtlValue"]}
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5"
+      data-generated-at={generatedAt}
+      data-ttl={REVALIDATE_SECONDS}
+      id="isr-clock"
+    >
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <span
+          class="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="isr.windowTitle"
+        >
+          {messages.en["isr.windowTitle"]}
+        </span>
+        <span
+          id="isr-now"
+          class="font-mono text-xs text-[var(--ink-secondary)]"
+          data-i18n="common.synchronizing"
+        >
+          {messages.en["common.synchronizing"]}
+        </span>
+      </div>
+      <div class="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <div>
+          <div class="text-xs text-[var(--ink-muted)]" data-i18n="isr.elapsedAge">
+            {messages.en["isr.elapsedAge"]}
+          </div>
+          <div id="isr-age" class="mt-0.5 font-mono text-xl font-semibold text-[var(--ink)]">
+            --
+          </div>
+        </div>
+        <div>
+          <div class="text-xs text-[var(--ink-muted)]" data-i18n="isr.cacheState">
+            {messages.en["isr.cacheState"]}
+          </div>
+          <div
+            id="isr-status"
+            class="mt-0.5 font-mono text-sm font-medium text-[var(--ink)]"
+            data-i18n="isr.initialWindow"
+          >
+            {messages.en["isr.initialWindow"]}
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 h-1.5 w-full overflow-hidden rounded-xs bg-[var(--surface-subtle)]">
+        <div
+          id="isr-bar"
+          class="h-full bg-[var(--accent)] transition-all duration-500"
+          style="width: 0%"
+        />
+      </div>
+    </section>
+
+    <section class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
+      <h2
+        class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+        data-i18n="isr.headersHeading"
+      >
+        {messages.en["isr.headersHeading"]}
+      </h2>
+      <pre class="mt-3 mb-0 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-3.5 font-mono text-xs text-[var(--ink)]">Cache-Control: {cacheControl}
+CDN-Cache-Control: {cacheControl}</pre>
+      <p
+        class="mt-4 mb-0 text-xs leading-relaxed text-[var(--ink-muted)]"
+        data-i18n="isr.headersNote"
+      >
+        {messages.en["isr.headersNote"]}
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const root = document.getElementById("isr-clock");
+    const nowEl = document.getElementById("isr-now");
+    const ageEl = document.getElementById("isr-age");
+    const statusEl = document.getElementById("isr-status");
+    const barEl = document.getElementById("isr-bar");
+    const generatedMs = Date.parse(root?.dataset.generatedAt ?? "");
+    const ttl = Number(root?.dataset.ttl ?? "10");
+
+    const t = (key: string, vars?: Record<string, string | number>) =>
+      window.__esaI18n?.t(key, vars) ?? key;
+
+    function tick() {
+      const now = Date.now();
+      if (nowEl) {
+        nowEl.removeAttribute("data-i18n");
+        nowEl.textContent = new Date(now).toISOString();
+      }
+      if (!Number.isNaN(generatedMs)) {
+        const elapsed = Math.max(0, Math.floor((now - generatedMs) / 1000));
+        if (ageEl) {
+          ageEl.textContent = t("common.secondsShort", { seconds: elapsed });
+        }
+        const pct = Math.min(100, Math.round((elapsed / ttl) * 100));
+        if (barEl) {
+          barEl.style.width = `${pct}%`;
+          barEl.className = `h-full transition-all duration-500 ${
+            elapsed >= ttl ? "bg-amber-600" : "bg-[var(--accent)]"
+          }`;
+        }
+        if (statusEl) {
+          statusEl.removeAttribute("data-i18n");
+          statusEl.textContent =
+            elapsed >= ttl
+              ? t("isr.statusExpired", { elapsed, ttl })
+              : t("isr.statusFresh", { elapsed, ttl });
+        }
+      }
+    }
+
+    tick();
+    window.__esaI18n?.onChange(tick);
+    window.setInterval(tick, 1000);
+  </script>
+</Layout>

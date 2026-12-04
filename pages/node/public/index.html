@@ -8,21 +8,56 @@
   <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')</script>
 </head>
 <body>
-  <nav class="nav">
+  <nav class="nav" aria-label="Template navigation">
     <div class="container">
-      <img class="nav-logo" src="https://cdn.simpleicons.org/nodedotjs" alt="Node.js" onerror="this.style.display='none'" />
-      <span class="nav-title">Node.js</span>
-      <span class="nav-version">http</span>
-      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <div class="pages-brand"><span class="pages-mark" aria-hidden="true">ESA</span> ESA Pages</div>
+      <div class="nav-actions">
+        <a class="code-link" href="#code-example">View code <span aria-hidden="true">↘</span></a>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container">
-      <h1>Node.js Example</h1>
-      <p class="tagline">Raw Node.js http module — no framework, just the standard library.</p>
-      <a class="try-api-link" href="#api-endpoints">Try the API</a>
-      <pre class="code-block"><code><span class="k">const</span> { createServer } = <span class="f">require</span>(<span class="s">'http'</span>)
+  <main>
+    <header class="hero">
+      <div class="container">
+        <div>
+          <p class="hero-kicker">Backend template</p>
+          <h1>Node.js</h1>
+          <p class="tagline">HTTP APIs with the Node.js standard library.</p>
+          <a class="try-api-link" href="#api-endpoints">Try the API <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="cover-mark" aria-hidden="true">
+          <img class="cover-logo" src="https://cdn.simpleicons.org/nodedotjs" alt="" width="216" height="216" onerror="this.remove()" />
+          <span class="cover-logo-text">Node.js</span>
+        </figure>
+      </div>
+    </header>
+
+    <section class="route-overview" aria-labelledby="route-overview-title">
+      <div class="container">
+        <h2 id="route-overview-title">API Endpoints</h2>
+        <ul class="route-overview-list">
+          <li class="route-summary">
+            <h3>Health check</h3>
+            <p><span class="route-method">GET</span><code>/api/health</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>URL routing</h3>
+            <p><span class="route-method">GET</span><code>/api/users/:id</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>JSON body parsing</h3>
+            <p><span class="route-method">POST</span><code>/api/echo</code></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="code-example" id="code-example" aria-labelledby="code-example-title">
+      <div class="container">
+        <h2 id="code-example-title">Code example</h2>
+        <pre class="code-block" tabindex="0" aria-label="Source code example"><code><span class="k">const</span> { createServer } = <span class="f">require</span>(<span class="s">'http'</span>)
 
 <span class="k">const</span> server = <span class="f">createServer</span>((req, res) => {
   <span class="k">const</span> url = <span class="k">new</span> <span class="f">URL</span>(req.url, <span class="s">'http://localhost'</span>)
@@ -33,16 +68,17 @@
 })
 
 server.<span class="f">listen</span>(3000)</code></pre>
-    </div>
-  </header>
+      </div>
+    </section>
 
-  <section id="api-endpoints">
-    <div class="container">
-      <h2>API Endpoints</h2>
-      <p class="section-desc">Manual routing using the URL API and http.createServer. No dependencies.</p>
-      <div class="endpoint-list" id="endpoint-list"></div>
-    </div>
-  </section>
+    <section id="api-endpoints">
+      <div class="container">
+        <h2>Live API demos</h2>
+        <p class="section-desc">Manual routing using the URL API and http.createServer. No dependencies.</p>
+        <div class="endpoint-list" id="endpoint-list"></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">

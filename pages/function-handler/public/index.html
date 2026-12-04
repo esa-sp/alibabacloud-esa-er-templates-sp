@@ -8,20 +8,55 @@
   <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')</script>
 </head>
 <body>
-  <nav class="nav">
+  <nav class="nav" aria-label="Template navigation">
     <div class="container">
-      <span class="nav-logo">⚡</span>
-      <span class="nav-title">FC Handlers</span>
-      <span class="nav-version">comprehensive routing</span>
-      <button class="theme-toggle" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <div class="pages-brand"><span class="pages-mark" aria-hidden="true">ESA</span> ESA Pages</div>
+      <div class="nav-actions">
+        <a class="code-link" href="#code-example">View code <span aria-hidden="true">↘</span></a>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container">
-      <h1>Function Handler</h1>
-      <p class="tagline">Three ways to write a handler, file-based routes, and live API requests.</p>
-      <pre class="code-block"><code><span class="c">// Three handler styles</span>
+  <main>
+    <header class="hero hero-compact">
+      <div class="container">
+        <div>
+          <p class="hero-kicker">Pages template</p>
+          <h1>Function Handler</h1>
+          <p class="tagline">Three handler styles, file-based routes, and live API requests.</p>
+          <a class="try-api-link" href="#api-endpoints">Try the API <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="cover-mark" aria-hidden="true">
+          <span class="cover-bolt">⚡︎</span>
+        </figure>
+      </div>
+    </header>
+
+    <section class="route-overview" aria-labelledby="route-overview-title">
+      <div class="container">
+        <h2 id="route-overview-title">API Endpoints</h2>
+        <ul class="route-overview-list">
+          <li class="route-summary">
+            <h3>Node.js handler</h3>
+            <p><span class="route-method">GET</span><code>/api/foo</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>Web Fetch handler</h3>
+            <p><span class="route-method">GET</span><code>/api/health</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>Named HTTP methods</h3>
+            <p><span class="route-method">POST</span><code>/api/items</code></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="code-example" id="code-example" aria-labelledby="code-example-title">
+      <div class="container">
+        <h2 id="code-example-title">Code example</h2>
+        <pre class="code-block" tabindex="0" aria-label="Source code example"><code><span class="c">// Three handler styles</span>
 <span class="c">// api/foo.js — Node classic</span>
 module.exports = (<span class="k">req</span>, <span class="k">res</span>) => res.<span class="f">end</span>(<span class="f">JSON</span>.<span class="f">stringify</span>({ from: <span class="s">'foo'</span> }))
 
@@ -36,55 +71,56 @@ exports.<span class="k">POST</span> = () => Response.<span class="f">json</span>
 <span class="c">// api/users/[id].js     → /api/users/:id  (single param)</span>
 <span class="c">// api/users/profile.js  → /api/users/profile (static > dynamic priority)</span>
 <span class="c">// api/posts/[...slug].js → /api/posts/*     (catch-all)</span></code></pre>
-    </div>
-  </header>
+      </div>
+    </section>
 
-  <section>
-    <div class="container">
-      <h2>API Endpoints</h2>
-      <p class="section-desc">Click "Send" to call a handler and inspect its status and response.</p>
-      <div class="endpoint-list" id="endpoint-list"></div>
-    </div>
-  </section>
+    <section id="api-endpoints">
+      <div class="container">
+        <h2>Live API demos</h2>
+        <p class="section-desc">Click "Send" to call a handler and inspect its status and response.</p>
+        <div class="endpoint-list" id="endpoint-list"></div>
+      </div>
+    </section>
 
-  <section>
-    <div class="container">
-      <h2>Routing Rules</h2>
-      <p class="section-desc">The platform scans <code>/api/</code> and generates a dispatcher with these priority rules.</p>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="feat-icon">📁</div>
-          <h3>File → Route</h3>
-          <p><code>api/foo.js</code> → <code>/api/foo</code></p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🎯</div>
-          <h3>Static Priority</h3>
-          <p><code>users/profile</code> wins over <code>users/[id]</code>, which wins over <code>users/[...rest]</code>.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🔄</div>
-          <h3>Dynamic Param</h3>
-          <p><code>[id]</code> matches one segment. Nested routes can combine multiple parameters.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">🌐</div>
-          <h3>Catch-All</h3>
-          <p><code>[...slug]</code> matches one or more segments and requires a value.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">↪️</div>
-          <h3>Optional Catch-All</h3>
-          <p><code>docs/[[...slug]]</code> matches both <code>/api/docs</code> and deeper paths.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feat-icon">📄</div>
-          <h3>Index Routes</h3>
-          <p><code>api/index.mjs</code> maps to <code>/api</code> and <code>api/users/index.cjs</code> maps to <code>/api/users</code>.</p>
+    <section>
+      <div class="container">
+        <h2>Routing Rules</h2>
+        <p class="section-desc">The platform scans <code>/api/</code> and generates a dispatcher with these priority rules.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feat-icon">📁</div>
+            <h3>File → Route</h3>
+            <p><code>api/foo.js</code> → <code>/api/foo</code></p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">🎯</div>
+            <h3>Static Priority</h3>
+            <p><code>users/profile</code> wins over <code>users/[id]</code>, which wins over <code>users/[...rest]</code>.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">🔄</div>
+            <h3>Dynamic Param</h3>
+            <p><code>[id]</code> matches one segment. Nested routes can combine multiple parameters.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">🌐</div>
+            <h3>Catch-All</h3>
+            <p><code>[...slug]</code> matches one or more segments and requires a value.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">↪️</div>
+            <h3>Optional Catch-All</h3>
+            <p><code>docs/[[...slug]]</code> matches both <code>/api/docs</code> and deeper paths.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon">📄</div>
+            <h3>Index Routes</h3>
+            <p><code>api/index.mjs</code> maps to <code>/api</code> and <code>api/users/index.cjs</code> maps to <code>/api/users</code>.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">

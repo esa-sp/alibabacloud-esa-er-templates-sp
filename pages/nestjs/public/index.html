@@ -8,21 +8,56 @@
   <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')</script>
 </head>
 <body>
-  <nav class="nav">
+  <nav class="nav" aria-label="Template navigation">
     <div class="container">
-      <img class="nav-logo" src="https://cdn.simpleicons.org/nestjs" alt="NestJS" onerror="this.style.display='none'" />
-      <span class="nav-title">NestJS</span>
-      <span class="nav-version">decorators</span>
-      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <div class="pages-brand"><span class="pages-mark" aria-hidden="true">ESA</span> ESA Pages</div>
+      <div class="nav-actions">
+        <a class="code-link" href="#code-example">View code <span aria-hidden="true">↘</span></a>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container">
-      <h1>NestJS Example</h1>
-      <p class="tagline">A progressive Node.js framework for building efficient, scalable server-side apps.</p>
-      <a class="try-api-link" href="#api-endpoints">Try the API</a>
-      <pre class="code-block"><code><span class="k">@Controller</span>(<span class="s">'api'</span>)
+  <main>
+    <header class="hero">
+      <div class="container">
+        <div>
+          <p class="hero-kicker">Backend template</p>
+          <h1>NestJS</h1>
+          <p class="tagline">TypeScript APIs with controllers and DTO validation.</p>
+          <a class="try-api-link" href="#api-endpoints">Try the API <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="cover-mark" aria-hidden="true">
+          <img class="cover-logo" src="https://cdn.simpleicons.org/nestjs" alt="" width="216" height="216" onerror="this.remove()" />
+          <span class="cover-logo-text">NestJS</span>
+        </figure>
+      </div>
+    </header>
+
+    <section class="route-overview" aria-labelledby="route-overview-title">
+      <div class="container">
+        <h2 id="route-overview-title">API Endpoints</h2>
+        <ul class="route-overview-list">
+          <li class="route-summary">
+            <h3>Controller parameters</h3>
+            <p><span class="route-method">GET</span><code>/api/users/:id</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>List items</h3>
+            <p><span class="route-method">GET</span><code>/api/items</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>DTO validation</h3>
+            <p><span class="route-method">POST</span><code>/api/items</code></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="code-example" id="code-example" aria-labelledby="code-example-title">
+      <div class="container">
+        <h2 id="code-example-title">Code example</h2>
+        <pre class="code-block" tabindex="0" aria-label="Source code example"><code><span class="k">@Controller</span>(<span class="s">'api'</span>)
 <span class="k">export class</span> <span class="f">AppController</span> {
 
   <span class="f">@Get</span>(<span class="s">'health'</span>)
@@ -35,16 +70,17 @@
     <span class="k">return</span> { user: id }
   }
 }</code></pre>
-    </div>
-  </header>
+      </div>
+    </section>
 
-  <section id="api-endpoints">
-    <div class="container">
-      <h2>API Endpoints</h2>
-      <p class="section-desc">Controller-based routes using decorators. NestJS auto-validates and maps params.</p>
-      <div class="endpoint-list" id="endpoint-list"></div>
-    </div>
-  </section>
+    <section id="api-endpoints">
+      <div class="container">
+        <h2>Live API demos</h2>
+        <p class="section-desc">Controller-based routes using decorators. NestJS auto-validates and maps params.</p>
+        <div class="endpoint-list" id="endpoint-list"></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">

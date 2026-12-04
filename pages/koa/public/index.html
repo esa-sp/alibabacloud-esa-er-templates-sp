@@ -8,21 +8,56 @@
   <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')</script>
 </head>
 <body>
-  <nav class="nav">
+  <nav class="nav" aria-label="Template navigation">
     <div class="container">
-      <img class="nav-logo" src="https://cdn.simpleicons.org/koa" alt="Koa" onerror="this.style.display='none'" />
-      <span class="nav-title">Koa</span>
-      <span class="nav-version">next-gen</span>
-      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <div class="pages-brand"><span class="pages-mark" aria-hidden="true">ESA</span> ESA Pages</div>
+      <div class="nav-actions">
+        <a class="code-link" href="#code-example">View code <span aria-hidden="true">↘</span></a>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container">
-      <h1>Koa Example</h1>
-      <p class="tagline">Expressive middleware for Node.js via async functions.</p>
-      <a class="try-api-link" href="#api-endpoints">Try the API</a>
-      <pre class="code-block"><code><span class="k">const</span> Koa = <span class="f">require</span>(<span class="s">'koa'</span>)
+  <main>
+    <header class="hero">
+      <div class="container">
+        <div>
+          <p class="hero-kicker">Backend template</p>
+          <h1>Koa</h1>
+          <p class="tagline">Node.js APIs with composable async middleware.</p>
+          <a class="try-api-link" href="#api-endpoints">Try the API <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="cover-mark" aria-hidden="true">
+          <img class="cover-logo" src="https://cdn.simpleicons.org/koa" alt="" width="216" height="216" onerror="this.remove()" />
+          <span class="cover-logo-text">Koa</span>
+        </figure>
+      </div>
+    </header>
+
+    <section class="route-overview" aria-labelledby="route-overview-title">
+      <div class="container">
+        <h2 id="route-overview-title">API Endpoints</h2>
+        <ul class="route-overview-list">
+          <li class="route-summary">
+            <h3>Request logging</h3>
+            <p><span class="route-method">GET</span><code>/api/health</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>Dynamic route</h3>
+            <p><span class="route-method">GET</span><code>/api/users/:id</code></p>
+          </li>
+          <li class="route-summary">
+            <h3>JSON echo</h3>
+            <p><span class="route-method">POST</span><code>/api/echo</code></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="code-example" id="code-example" aria-labelledby="code-example-title">
+      <div class="container">
+        <h2 id="code-example-title">Code example</h2>
+        <pre class="code-block" tabindex="0" aria-label="Source code example"><code><span class="k">const</span> Koa = <span class="f">require</span>(<span class="s">'koa'</span>)
 <span class="k">const</span> Router = <span class="f">require</span>(<span class="s">'@koa/router'</span>)
 <span class="k">const</span> app = <span class="k">new</span> <span class="f">Koa</span>()
 <span class="k">const</span> router = <span class="k">new</span> <span class="f">Router</span>()
@@ -33,16 +68,17 @@ router.<span class="f">get</span>(<span class="s">'/api/health'</span>, (ctx) =>
 
 app.<span class="f">use</span>(router.<span class="f">routes</span>())
 app.<span class="f">listen</span>(3000)</code></pre>
-    </div>
-  </header>
+      </div>
+    </section>
 
-  <section id="api-endpoints">
-    <div class="container">
-      <h2>API Endpoints</h2>
-      <p class="section-desc">Routes via @koa/router. ctx.body sets the response body.</p>
-      <div class="endpoint-list" id="endpoint-list"></div>
-    </div>
-  </section>
+    <section id="api-endpoints">
+      <div class="container">
+        <h2>Live API demos</h2>
+        <p class="section-desc">Routes via @koa/router. ctx.body sets the response body.</p>
+        <div class="endpoint-list" id="endpoint-list"></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">

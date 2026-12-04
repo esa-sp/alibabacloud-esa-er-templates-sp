@@ -1,0 +1,7 @@
+{
+  "name": "function-handler",
+  "installCommand": "",
+  "assets": {
+    "directory": "./public"
+  }
+}

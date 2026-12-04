@@ -1,0 +1,4 @@
+{
+  "name": "koa",
+  "installCommand": "npm ci"
+}

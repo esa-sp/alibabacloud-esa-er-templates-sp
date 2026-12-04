@@ -1,0 +1,4 @@
+{
+  "name": "hono",
+  "installCommand": "npm ci"
+}

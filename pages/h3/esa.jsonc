@@ -1,0 +1,4 @@
+{
+  "name": "h3",
+  "installCommand": "npm ci"
+}

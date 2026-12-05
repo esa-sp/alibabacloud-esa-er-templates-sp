@@ -8,5 +8,4 @@ src/.DS_Store
 !pages/astro-portfolio/src/
 !pages/starlight-docs/src/
 !pages/echarts-dashboard/src/
-!pages/astro-hybrid/src/
 !pages/nestjs/src/

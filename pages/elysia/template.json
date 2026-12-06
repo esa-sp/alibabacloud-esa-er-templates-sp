@@ -4,5 +4,5 @@
   "description": "基于 Elysia 的 ESA Pages 后端模板，演示链式路由、derive 请求上下文和 Web Fetch 接口，并使用 Node.js 适配器在本地运行。",
   "id": "elysia",
   "title": "Elysia · 链式路由与请求上下文",
-  "tags": ["hybrid", "elysia", "derive", "web-fetch", "请求上下文"]
+  "tags": ["hybrid"]
 }

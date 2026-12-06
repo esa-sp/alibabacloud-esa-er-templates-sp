@@ -1,6 +1,7 @@
 {
   "name": "function-handler",
   "installCommand": "",
+  "buildCommand": "npm run --if-present build",
   "assets": {
     "directory": "./public"
   }

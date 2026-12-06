@@ -32,7 +32,7 @@ Both CommonJS and ES module examples are included. Pages compiles TypeScript han
 ## Deploy on ESA Pages
 
 1. Create a Pages project from the **Function Handler** template. For a direct repository import, set the root directory to `pages/function-handler`.
-2. Leave the framework preset and build command unset. `esa.jsonc` maps `public/` to Pages static Assets and Pages packages `api/` as Region function handlers. The starter has no application dependencies to install.
+2. Leave the framework preset unset and use the default console settings. The build command in `esa.jsonc` runs the npm `build` script only if you add one. Pages packages `api/` as Region function handlers and serves `public/` as static Assets. The starter has no application dependencies to install.
 3. Open the preview URL to load the HTML and CSS from Assets. Use the request cards to exercise the Region function routes on the same origin.
 
 The demo page is adapted from `test-for-aone-ci/FcHandlers-comprehensive`.

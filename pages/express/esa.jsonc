@@ -1,4 +1,5 @@
 {
   "name": "express",
-  "installCommand": "npm ci"
+  "installCommand": "npm ci",
+  "buildCommand": "npm run --if-present build"
 }

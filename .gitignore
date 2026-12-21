@@ -9,3 +9,8 @@ src/.DS_Store
 !pages/starlight-docs/src/
 !pages/echarts-dashboard/src/
 !pages/nestjs/src/
+!pages/astro-hybrid/src/
+!pages/solidstart-hybrid/src/
+!pages/sveltekit-hybrid/src/
+!pages/tanstack-start-hybrid/src/
+!pages/vike-hybrid/src/

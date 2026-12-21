@@ -33,6 +33,14 @@ Additional templates for the pre-release environment:
 - [Node.js](./pages/node/README.md)
 - [Function Handler](./pages/function-handler/README.md)
 - [Next.js Hybrid Rendering](./pages/nextjs-hybrid/README.md)
+- [Astro Hybrid Rendering](./pages/astro-hybrid/README.md)
+- [Nuxt Hybrid Rendering](./pages/nuxt-hybrid/README.md)
+- [React Router Hybrid Rendering](./pages/react-router-hybrid/README.md)
+- [Remix Hybrid Rendering](./pages/remix-hybrid/)
+- [SolidStart Hybrid Rendering](./pages/solidstart-hybrid/)
+- [SvelteKit Hybrid Rendering](./pages/sveltekit-hybrid/README.md)
+- [TanStack Start Hybrid Rendering](./pages/tanstack-start-hybrid/)
+- [Vike Hybrid Rendering](./pages/vike-hybrid/)
 
 Each folder is a standalone project with its own `esa.jsonc`. Use its folder name as `TemplateName`.
 

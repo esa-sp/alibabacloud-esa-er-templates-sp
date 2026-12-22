@@ -10,7 +10,7 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@alicloud-esa/astro": "^0.1.1-beta.3",
+    "@alicloud-esa/astro": "^0.1.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "7.4.1",
     "tailwindcss": "^4.3.5"

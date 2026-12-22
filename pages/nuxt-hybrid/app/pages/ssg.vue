@@ -58,7 +58,7 @@ const profiles: Array<{
       </p>
     </header>
 
-    <section class="grid gap-4 sm:grid-cols-3">
+    <section :data-ssg-build-id="data?.buildToken" class="grid gap-4 sm:grid-cols-3">
       <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
         <div class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
           {{ t("ssg.card.generatedAt") }}

@@ -1,12 +1,7 @@
-import { randomUUID } from 'node:crypto';
 import { vitePlugin as remix } from '@remix-run/dev';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  define: {
-    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
-    __BUILD_ID__: JSON.stringify(randomUUID().slice(0, 8)),
-  },
   plugins: [
     remix({
       future: {

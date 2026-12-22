@@ -44,7 +44,7 @@ const en = {
     'Standard CDN-Cache-Control + Cache-Tag headers cache /isr HTML and /isr/index.pageContext.json for 10s + 60s SWR.',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
-    'Dynamic +data.ts executes on every request with live URL query reflection, headers, and ESA edge context.',
+    'Dynamic +data.ts executes on every request with URL query parameters and request headers.',
   'overview.route.streaming.mode': 'Streaming',
   'overview.route.streaming.summary':
     'stream: "web" + react-streaming useAsync() progressively streams three Suspense boundaries over HTTP chunks.',
@@ -106,16 +106,16 @@ const en = {
   'ssr.badge': 'SSR · Per-Request',
   'ssr.title': 'Dynamic Server-Side Rendering',
   'ssr.description':
-    'Rendered on every request via pages/ssr/+data.ts. Inspect live server timestamps, URL query reflection, Node runtime metadata, and ESA edge context passed from src/entry-server.ts.',
+    'Rendered on every request via pages/ssr/+data.ts. Inspect live server timestamps, URL query reflection, request headers, and the Node.js version.',
   'ssr.renderedAt': 'Rendered At (UTC)',
   'ssr.requestId': 'Request ID',
-  'ssr.clientIp': 'Client Address',
+  'ssr.clientIp': 'X-Real-IP header',
   'ssr.queryHeading': 'Query Parameter Reflection',
   'ssr.queryLabel': 'Query value (?name=...)',
   'ssr.queryPlaceholder': 'Enter a name to reflect via SSR',
   'ssr.queryApply': 'Apply Query',
   'ssr.queryGreeting': 'Server rendered greeting for: {name}',
-  'ssr.platformHeading': 'ESA Edge Context & Runtime',
+  'ssr.platformHeading': 'Request & Runtime',
   'ssr.headersHeading': 'Selected Request Headers',
 
   'streaming.badge': 'Streaming · react-streaming',
@@ -211,7 +211,7 @@ const zh: Record<MessageKey, string> = {
     '通过标准 CDN-Cache-Control + Cache-Tag 响应头缓存 /isr HTML 与 index.pageContext.json（10s + 60s SWR）。',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
-    '每次请求动态执行 +data.ts，实时返回查询参数回显、请求头与 ESA 边缘上下文。',
+    '每次请求动态执行 +data.ts，实时返回查询参数与请求头。',
   'overview.route.streaming.mode': '流式渲染',
   'overview.route.streaming.summary':
     'stream: "web" + react-streaming useAsync() 渐进式流式下发三个 React <Suspense> 区块。',
@@ -272,16 +272,16 @@ const zh: Record<MessageKey, string> = {
   'ssr.badge': 'SSR · 动态渲染',
   'ssr.title': '服务端实时动态渲染',
   'ssr.description':
-    '每次请求实时执行 pages/ssr/+data.ts，返回最新服务端时间戳、查询参数回显、Node 运行时信息与 src/entry-server.ts 传入的 ESA 边缘上下文。',
+    '每次请求实时执行 pages/ssr/+data.ts，返回最新服务端时间戳、查询参数回显、Node 运行时信息和请求头。',
   'ssr.renderedAt': '渲染时间 (UTC)',
   'ssr.requestId': '请求追踪 ID',
-  'ssr.clientIp': '客户端地址',
+  'ssr.clientIp': 'X-Real-IP 请求头',
   'ssr.queryHeading': 'URL 查询参数服务端回显',
   'ssr.queryLabel': '查询参数 (?name=...)',
   'ssr.queryPlaceholder': '输入任意名称测试 SSR 回显',
   'ssr.queryApply': '提交查询',
   'ssr.queryGreeting': '服务端实时渲染问候：{name}',
-  'ssr.platformHeading': 'ESA 边缘上下文与运行时',
+  'ssr.platformHeading': '请求信息与运行时',
   'ssr.headersHeading': '部分入站请求头',
 
   'streaming.badge': 'Streaming · react-streaming',

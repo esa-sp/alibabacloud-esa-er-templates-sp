@@ -35,7 +35,7 @@ export default function SsgPage() {
             </p>
           </header>
 
-          <section class="grid gap-4 sm:grid-cols-3" data-ssg-built-at={snap().builtAt}>
+          <section class="grid gap-4 sm:grid-cols-3" data-ssg-build-id={snap().buildId} data-ssg-built-at={snap().builtAt}>
             <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
               <div class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">{t('Built At (UTC)', '构建时间 (UTC)')}</div>
               <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">{snap().builtAt}</div>

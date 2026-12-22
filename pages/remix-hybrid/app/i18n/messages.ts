@@ -7,7 +7,6 @@ const en = {
   'a11y.primaryNav': 'Primary navigation',
   'a11y.languageSwitcher': 'Language switcher',
   'nav.overview': 'Overview',
-  'nav.ssg': 'SSG',
   'nav.isr': 'ISR',
   'nav.ssr': 'SSR',
   'nav.streaming': 'Streaming',
@@ -28,7 +27,6 @@ const en = {
   'overview.description':
     'Load data on the server, submit a form and watch the page update with Remix actions.',
   'overview.metaIndexMode': 'Integration: remix vite:build + @remix-run/node',
-  'overview.metaBuilt': 'Built:',
   'overview.metaFramework': 'ESA Pages · Zero configuration',
   'overview.matrixHeading': 'Rendering Mode Matrix',
   'overview.routesCount': '{count} routes configured',
@@ -37,15 +35,12 @@ const en = {
   'overview.colConfig': 'Configuration',
   'overview.colBehavior': 'Expected Behavior',
   'overview.colInspect': 'Inspect',
-  'overview.route.ssg.mode': 'SSG',
-  'overview.route.ssg.summary':
-    'Build-time Vite define constants (__BUILD_TIME__ / __BUILD_ID__) cached immutably via CDN-Cache-Control.',
   'overview.route.isr.mode': 'ISR',
   'overview.route.isr.summary':
     'Standard CDN-Cache-Control + Cache-Tag headers cache HTML and /isr.data for 10s + 60s SWR.',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
-    'Dynamic loader executes per request with live headers, query reflection, and loadContext.esa metadata.',
+    'Dynamic loader executes per request with request headers and URL query parameters.',
   'overview.route.streaming.mode': 'Streaming',
   'overview.route.streaming.summary':
     'Unawaited Promises returned from Single Fetch loader stream progressively into React <Suspense> + <Await>.',
@@ -59,23 +54,6 @@ const en = {
   'overview.probeSubtitle': 'Verify live server Resource Route response from GET /api/time.',
   'overview.probeButton': 'Fetch /api/time',
   'overview.probeRunning': 'Fetching…',
-
-  'ssg.pageTitle': 'SSG · Immutable Build Snapshot',
-  'ssg.badge': 'SSG · Immutable Snapshot',
-  'ssg.title': 'Build-Time Static Snapshot & Immutable Edge Cache',
-  'ssg.description':
-    'Freezes build timestamp and snapshot ID at Vite build time via define constants and serves the route with CDN-Cache-Control: public, max-age=31536000, immutable. The snapshot stays the same until the next deployment.',
-  'ssg.builtAt': 'Built At (UTC)',
-  'ssg.buildId': 'Build Snapshot ID',
-  'ssg.cachePolicy': 'Delivery Layer',
-  'ssg.cachePolicyValue': 'Immutable Build Snapshot',
-  'ssg.clockHeading': 'Static Artifact Age',
-  'ssg.elapsedAge': 'Time Since Build',
-  'ssg.stateLabel': 'Artifact State',
-  'ssg.stateValue': 'Immutable until next build',
-  'ssg.verifyHeading': 'How to Verify',
-  'ssg.verifyBody':
-    'Refresh this page repeatedly. Both Built At and Build Snapshot ID stay frozen from build time while the client clock advances.',
 
   'isr.pageTitle': 'ISR · Header-Driven Cache',
   'isr.badge': 'ISR · Header-Driven',
@@ -110,16 +88,16 @@ const en = {
   'ssr.badge': 'SSR · Per-Request',
   'ssr.title': 'Dynamic Server-Side Rendering',
   'ssr.description':
-    'Rendered on every request inside the Remix route loader. Inspect fresh server timestamps, URL query reflection, Node runtime metadata, and loadContext.esa edge request details.',
+    'Rendered on every request inside the Remix route loader. Inspect fresh server timestamps, URL query reflection, request headers, and the Node.js version.',
   'ssr.renderedAt': 'Rendered At (UTC)',
   'ssr.requestId': 'Request ID',
-  'ssr.clientIp': 'Client Address',
+  'ssr.clientIp': 'X-Real-IP header',
   'ssr.queryHeading': 'Query Parameter Reflection',
   'ssr.queryLabel': 'Query value (?name=...)',
   'ssr.queryPlaceholder': 'Enter a name to reflect via SSR',
   'ssr.queryApply': 'Apply Query',
   'ssr.queryGreeting': 'Server rendered greeting for: {name}',
-  'ssr.platformHeading': 'ESA Edge Context & Runtime',
+  'ssr.platformHeading': 'Request & Runtime',
   'ssr.headersHeading': 'Selected Request Headers',
 
   'streaming.pageTitle': 'Streaming · React Suspense',
@@ -181,7 +159,6 @@ const zh: Record<MessageKey, string> = {
   'a11y.primaryNav': '主导航',
   'a11y.languageSwitcher': '切换语言',
   'nav.overview': '概览',
-  'nav.ssg': 'SSG',
   'nav.isr': 'ISR',
   'nav.ssr': 'SSR',
   'nav.streaming': '流式渲染',
@@ -202,7 +179,6 @@ const zh: Record<MessageKey, string> = {
   'overview.description':
     '在服务端加载数据，提交表单，查看 Remix 如何通过 action 更新页面。',
   'overview.metaIndexMode': '接入方式：remix vite:build + @remix-run/node',
-  'overview.metaBuilt': '构建时间：',
   'overview.metaFramework': 'ESA Pages · 零配置接入',
   'overview.matrixHeading': '渲染模式路由矩阵',
   'overview.routesCount': '共配置 {count} 个路由',
@@ -211,15 +187,12 @@ const zh: Record<MessageKey, string> = {
   'overview.colConfig': '配置方式',
   'overview.colBehavior': '预期行为',
   'overview.colInspect': '调试入口',
-  'overview.route.ssg.mode': 'SSG',
-  'overview.route.ssg.summary':
-    '通过 Vite 构建期 define 常量（__BUILD_TIME__ / __BUILD_ID__）配合不可变 CDN-Cache-Control 长期缓存。',
   'overview.route.isr.mode': 'ISR',
   'overview.route.isr.summary':
     '通过标准 CDN-Cache-Control + Cache-Tag 响应头缓存 HTML 与 /isr.data（10s + 60s SWR）。',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
-    '每次请求动态执行 loader，实时返回请求头、查询参数回显与 loadContext.esa 边缘上下文。',
+    '每次请求动态执行 loader，实时返回请求头与查询参数。',
   'overview.route.streaming.mode': '流式渲染',
   'overview.route.streaming.summary':
     'Single Fetch loader 返回未 await 的 Promise，页面骨架立即下发并流式填充 React <Suspense> + <Await>。',
@@ -232,22 +205,6 @@ const zh: Record<MessageKey, string> = {
   'overview.probeSubtitle': '直接调用 GET /api/time 验证动态 Resource Route 接口响应。',
   'overview.probeButton': '请求 /api/time',
   'overview.probeRunning': '请求中…',
-
-  'ssg.pageTitle': 'SSG · 构建期静态快照',
-  'ssg.badge': 'SSG · 不可变构建快照',
-  'ssg.title': '构建期静态快照与不可变边缘缓存',
-  'ssg.description':
-    '在 Vite 构建期通过 define 固化构建时间与快照 ID，并附带 CDN-Cache-Control: public, max-age=31536000, immutable 响应头。下次部署前，快照保持不变。',
-  'ssg.builtAt': '构建时间 (UTC)',
-  'ssg.buildId': '构建快照 ID',
-  'ssg.cachePolicy': '分发层',
-  'ssg.cachePolicyValue': '不可变构建快照',
-  'ssg.clockHeading': '静态产物存活时长',
-  'ssg.elapsedAge': '距构建已过去',
-  'ssg.stateLabel': '产物状态',
-  'ssg.stateValue': '在下次构建前保持不可变',
-  'ssg.verifyHeading': '验证方法',
-  'ssg.verifyBody': '多次刷新页面，构建时间和快照 ID 始终保持不变，而客户端计时器持续递增。',
 
   'isr.pageTitle': 'ISR · 标准响应头驱动缓存',
   'isr.badge': 'ISR · 标准 HTTP 响应头',
@@ -282,16 +239,16 @@ const zh: Record<MessageKey, string> = {
   'ssr.badge': 'SSR · 动态渲染',
   'ssr.title': '服务端实时动态渲染',
   'ssr.description':
-    '每次请求都会执行 Remix 路由 loader，返回当前服务端时间、查询参数、Node.js 运行时信息和 loadContext.esa 中的边缘请求信息。',
+    '每次请求都会执行 Remix 路由 loader，返回当前服务端时间、查询参数、Node.js 运行时信息和请求头。',
   'ssr.renderedAt': '渲染时间 (UTC)',
   'ssr.requestId': '请求追踪 ID',
-  'ssr.clientIp': '客户端地址',
+  'ssr.clientIp': 'X-Real-IP 请求头',
   'ssr.queryHeading': 'URL 查询参数服务端回显',
   'ssr.queryLabel': '查询参数 (?name=...)',
   'ssr.queryPlaceholder': '输入任意名称测试 SSR 回显',
   'ssr.queryApply': '提交查询',
   'ssr.queryGreeting': '服务端实时渲染问候：{name}',
-  'ssr.platformHeading': 'ESA 边缘上下文与运行时',
+  'ssr.platformHeading': '请求信息与运行时',
   'ssr.headersHeading': '部分入站请求头',
 
   'streaming.pageTitle': 'Streaming · React Suspense 流式渲染',

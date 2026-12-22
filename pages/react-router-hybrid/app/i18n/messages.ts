@@ -45,7 +45,7 @@ const en = {
     'Standard CDN-Cache-Control + Cache-Tag headers cache HTML and /isr.data for 10s + 60s SWR.',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
-    'Dynamic loader executes per request with live headers, query reflection, and loadContext.esa metadata.',
+    'Dynamic loader executes per request with request headers and URL query parameters.',
   'overview.route.streaming.mode': 'Streaming',
   'overview.route.streaming.summary':
     'Unawaited Promises returned from loader stream progressively into React <Suspense> + <Await>.',
@@ -110,16 +110,16 @@ const en = {
   'ssr.badge': 'SSR · Per-Request',
   'ssr.title': 'Dynamic Server-Side Rendering',
   'ssr.description':
-    'Rendered on every request inside the route loader. Inspect fresh server timestamps, URL query reflection, Node runtime metadata, and loadContext.esa edge request details.',
+    'Rendered on every request inside the route loader. Inspect fresh server timestamps, URL query reflection, request headers, and the Node.js version.',
   'ssr.renderedAt': 'Rendered At (UTC)',
   'ssr.requestId': 'Request ID',
-  'ssr.clientIp': 'Client Address',
+  'ssr.clientIp': 'X-Real-IP header',
   'ssr.queryHeading': 'Query Parameter Reflection',
   'ssr.queryLabel': 'Query value (?name=...)',
   'ssr.queryPlaceholder': 'Enter a name to reflect via SSR',
   'ssr.queryApply': 'Apply Query',
   'ssr.queryGreeting': 'Server rendered greeting for: {name}',
-  'ssr.platformHeading': 'ESA Edge Context & Runtime',
+  'ssr.platformHeading': 'Request & Runtime',
   'ssr.headersHeading': 'Selected Request Headers',
 
   'streaming.pageTitle': 'Streaming · React Suspense',
@@ -219,7 +219,7 @@ const zh: Record<MessageKey, string> = {
     '通过标准 CDN-Cache-Control + Cache-Tag 响应头缓存 HTML 与 /isr.data（10s + 60s SWR）。',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
-    '每次请求动态执行 loader，实时返回请求头、查询参数回显与 loadContext.esa 边缘上下文。',
+    '每次请求动态执行 loader，实时返回请求头与查询参数。',
   'overview.route.streaming.mode': '流式渲染',
   'overview.route.streaming.summary':
     'loader 返回未 await 的 Promise，页面骨架立即下发并流式填充 React <Suspense> + <Await>。',
@@ -282,16 +282,16 @@ const zh: Record<MessageKey, string> = {
   'ssr.badge': 'SSR · 动态渲染',
   'ssr.title': '服务端实时动态渲染',
   'ssr.description':
-    '每次请求都会执行路由 loader，返回当前服务端时间、查询参数、Node.js 运行时信息和 loadContext.esa 中的边缘请求信息。',
+    '每次请求都会执行路由 loader，返回当前服务端时间、查询参数、Node.js 运行时信息和请求头。',
   'ssr.renderedAt': '渲染时间 (UTC)',
   'ssr.requestId': '请求追踪 ID',
-  'ssr.clientIp': '客户端地址',
+  'ssr.clientIp': 'X-Real-IP 请求头',
   'ssr.queryHeading': 'URL 查询参数服务端回显',
   'ssr.queryLabel': '查询参数 (?name=...)',
   'ssr.queryPlaceholder': '输入任意名称测试 SSR 回显',
   'ssr.queryApply': '提交查询',
   'ssr.queryGreeting': '服务端实时渲染问候：{name}',
-  'ssr.platformHeading': 'ESA 边缘上下文与运行时',
+  'ssr.platformHeading': '请求信息与运行时',
   'ssr.headersHeading': '部分入站请求头',
 
   'streaming.pageTitle': 'Streaming · React Suspense 流式渲染',

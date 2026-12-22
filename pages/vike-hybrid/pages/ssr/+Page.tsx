@@ -50,7 +50,7 @@ export default function Page() {
             {t('ssr.clientIp')}
           </div>
           <div className="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
-            {data.esaContext.clientAddress}
+            {data.clientAddress}
           </div>
         </div>
       </section>
@@ -103,12 +103,12 @@ export default function Page() {
             <div className="break-all text-[var(--ink)] sm:col-span-9">{data.url}</div>
           </div>
           <div className="grid gap-1 px-5 py-2.5 sm:grid-cols-12 sm:gap-4">
-            <div className="text-[var(--ink-muted)] sm:col-span-3">esa.hostname</div>
-            <div className="text-[var(--ink)] sm:col-span-9">{data.esaContext.hostname}</div>
+            <div className="text-[var(--ink-muted)] sm:col-span-3">host</div>
+            <div className="text-[var(--ink)] sm:col-span-9">{data.host}</div>
           </div>
           <div className="grid gap-1 px-5 py-2.5 sm:grid-cols-12 sm:gap-4">
-            <div className="text-[var(--ink-muted)] sm:col-span-3">esa.protocol</div>
-            <div className="text-[var(--ink)] sm:col-span-9">{data.esaContext.protocol}</div>
+            <div className="text-[var(--ink-muted)] sm:col-span-3">x-forwarded-proto</div>
+            <div className="text-[var(--ink)] sm:col-span-9">{data.protocol}</div>
           </div>
         </div>
       </section>

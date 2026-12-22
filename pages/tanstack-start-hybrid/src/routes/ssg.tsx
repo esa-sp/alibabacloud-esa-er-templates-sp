@@ -38,7 +38,7 @@ function SsgPage() {
         </p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-3" data-ssg-built-at={data.builtAt}>
+      <section className="grid gap-4 sm:grid-cols-3" data-ssg-build-id={data.buildId} data-ssg-built-at={data.builtAt}>
         <div className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">{t("Built At (UTC)", "构建时间（UTC）")}</div>
           <div className="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">{data.builtAt}</div>

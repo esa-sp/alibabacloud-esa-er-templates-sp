@@ -5,7 +5,7 @@ export default defineEventHandler((event) => {
   const now = new Date();
 
   setResponseHeader(event, "Cache-Control", "no-store");
-  setResponseHeader(event, "X-ESA-Request-Id", requestId);
+  setResponseHeader(event, "X-Demo-Request-Id", requestId);
 
   return {
     framework: "Nuxt 4",

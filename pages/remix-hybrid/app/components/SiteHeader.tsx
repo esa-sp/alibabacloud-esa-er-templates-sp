@@ -4,7 +4,6 @@ import type { MessageKey } from '../i18n/messages';
 
 const NAV_ITEMS: Array<{ href: string; labelKey: MessageKey }> = [
   { href: '/', labelKey: 'nav.overview' },
-  { href: '/ssg', labelKey: 'nav.ssg' },
   { href: '/isr', labelKey: 'nav.isr' },
   { href: '/ssr', labelKey: 'nav.ssr' },
   { href: '/streaming', labelKey: 'nav.streaming' },

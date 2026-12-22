@@ -228,8 +228,6 @@ const en = {
   "image.resize.heading": "Resize Effect (64px → 256px → 640px)",
   "image.resize.desc":
     "Uses the same 1280 × 800 source PNG at three target widths (quality 75, WebP), rendered at raw pixel dimensions without CSS scaling.",
-  "image.resize.modeActual": "Actual Size (1:1)",
-  "image.resize.modeEqual": "Equal Width (Compare Clarity)",
   "image.resize.tier1": "Small · 64 × 40",
   "image.resize.tier2": "Medium · 256 × 160",
   "image.resize.tier3": "Large · 640 × 400",
@@ -544,8 +542,6 @@ const zh: Record<MessageKey, string> = {
   "image.resize.heading": "缩放对比（64px → 256px → 640px）",
   "image.resize.desc":
     "使用同一张 1280 × 800 原图，固定 quality=75 与 WebP 格式输出三个宽度，按返回图片的真实像素尺寸直接渲染，不做 CSS 缩放。",
-  "image.resize.modeActual": "实际像素大小 (1:1)",
-  "image.resize.modeEqual": "同宽放大检视清晰度",
   "image.resize.tier1": "小图 · 64 × 40",
   "image.resize.tier2": "中图 · 256 × 160",
   "image.resize.tier3": "大图 · 640 × 400",

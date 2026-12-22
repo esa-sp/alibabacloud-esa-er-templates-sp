@@ -56,7 +56,7 @@ function StreamingPage() {
             >
               <Await promise={s.promise}>
                 {(resolved) => (
-                  <dl className="mt-3 mb-0 space-y-1.5 font-mono text-xs">
+                  <dl data-stage={resolved.index} className="mt-3 mb-0 space-y-1.5 font-mono text-xs">
                     <div className="flex justify-between">
                       <dt className="text-[var(--ink-muted)]">{t("Delay", "延迟")}</dt>
                       <dd className="m-0 text-[var(--ink)]">{resolved.delayMs} ms</dd>

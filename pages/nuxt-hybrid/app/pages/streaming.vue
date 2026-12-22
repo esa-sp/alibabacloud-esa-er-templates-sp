@@ -80,7 +80,7 @@ async function startStream() {
     if (!res.ok || !res.body) {
       throw new Error(`HTTP ${res.status}`);
     }
-    streamRequestId.value = res.headers.get("x-esa-request-id");
+    streamRequestId.value = res.headers.get("x-demo-request-id");
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();

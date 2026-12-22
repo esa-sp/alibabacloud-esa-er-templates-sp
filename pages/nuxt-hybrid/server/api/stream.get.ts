@@ -39,7 +39,7 @@ export default defineEventHandler((event) => {
   setResponseHeader(event, "Content-Type", "application/x-ndjson; charset=utf-8");
   setResponseHeader(event, "Cache-Control", "no-cache, no-store, must-revalidate");
   setResponseHeader(event, "X-Accel-Buffering", "no");
-  setResponseHeader(event, "X-ESA-Request-Id", requestId);
+  setResponseHeader(event, "X-Demo-Request-Id", requestId);
 
   const stream = new ReadableStream({
     async start(controller) {

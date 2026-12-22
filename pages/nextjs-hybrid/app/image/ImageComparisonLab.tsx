@@ -2,7 +2,7 @@
 
 import staticArchitecture from "../assets/static-architecture.png";
 import { useLocale } from "../i18n/LocaleProvider";
-import { ExactNextImage } from "./ExactNextImage";
+import Image from "next/image";
 import { ImageTelemetry } from "./ImageTelemetry";
 
 const RESIZE_VARIANTS = [
@@ -75,7 +75,7 @@ export function ImageComparisonLab() {
                 </span>
               </div>
               <div className="overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--surface)] p-2">
-                <ExactNextImage
+                <Image
                   id={variant.id}
                   src={staticArchitecture}
                   alt={`Resized architectural study (${variant.width} × ${variant.height})`}
@@ -118,7 +118,7 @@ export function ImageComparisonLab() {
                 </span>
               </div>
               <div className="overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--surface)] p-1.5">
-                <ExactNextImage
+                <Image
                   id={variant.id}
                   src={staticArchitecture}
                   alt={`Architectural study compressed at quality ${variant.quality}`}

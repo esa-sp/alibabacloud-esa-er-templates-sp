@@ -13,25 +13,13 @@ const INTERESTING_HEADERS = [
   'x-real-ip',
 ];
 
-interface EsaLoadContext {
-  esa?: {
-    context?: {
-      hostname?: string;
-      protocol?: string;
-      clientAddress?: string;
-      traceId?: string;
-    };
-  };
-}
-
 export function meta() {
   return [{ title: 'SSR · ESA React Router Hybrid Rendering Template' }];
 }
 
-export async function loader({ request, context }: Route.LoaderArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
   const name = url.searchParams.get('name')?.trim() || '';
-  const esaCtx = (context as unknown as EsaLoadContext)?.esa?.context;
 
   const headers = INTERESTING_HEADERS.map((key) => ({
     name: key,
@@ -44,12 +32,9 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     name,
     url: url.href,
     nodeVersion: process.version,
-    esaContext: {
-      hostname: esaCtx?.hostname ?? url.host,
-      protocol: esaCtx?.protocol ?? url.protocol.replace(':', ''),
-      clientAddress: esaCtx?.clientAddress ?? request.headers.get('x-real-ip') ?? '127.0.0.1',
-      traceId: esaCtx?.traceId ?? '(none)',
-    },
+    host: url.host,
+    protocol: url.protocol,
+    clientAddress: request.headers.get('x-real-ip') ?? '(not present)',
     headers,
   };
 }
@@ -76,7 +61,7 @@ export default function SsrPage({ loaderData }: Route.ComponentProps) {
         </p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section data-ssr-request-id={loaderData.requestId} className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
             {t('ssr.renderedAt')}
@@ -98,7 +83,7 @@ export default function SsrPage({ loaderData }: Route.ComponentProps) {
             {t('ssr.clientIp')}
           </div>
           <div className="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
-            {loaderData.esaContext.clientAddress}
+            {loaderData.clientAddress}
           </div>
         </div>
       </section>
@@ -151,12 +136,12 @@ export default function SsrPage({ loaderData }: Route.ComponentProps) {
             <div className="break-all text-[var(--ink)] sm:col-span-9">{loaderData.url}</div>
           </div>
           <div className="grid gap-1 px-5 py-2.5 sm:grid-cols-12 sm:gap-4">
-            <div className="text-[var(--ink-muted)] sm:col-span-3">context.esa.hostname</div>
-            <div className="text-[var(--ink)] sm:col-span-9">{loaderData.esaContext.hostname}</div>
+            <div className="text-[var(--ink-muted)] sm:col-span-3">url.host</div>
+            <div className="text-[var(--ink)] sm:col-span-9">{loaderData.host}</div>
           </div>
           <div className="grid gap-1 px-5 py-2.5 sm:grid-cols-12 sm:gap-4">
-            <div className="text-[var(--ink-muted)] sm:col-span-3">context.esa.protocol</div>
-            <div className="text-[var(--ink)] sm:col-span-9">{loaderData.esaContext.protocol}</div>
+            <div className="text-[var(--ink-muted)] sm:col-span-3">url.protocol</div>
+            <div className="text-[var(--ink)] sm:col-span-9">{loaderData.protocol}</div>
           </div>
         </div>
       </section>

@@ -72,7 +72,7 @@ export function ApiWorkbench() {
         headers: {
           "content-type": res.headers.get("content-type") ?? "-",
           "cache-control": res.headers.get("cache-control") ?? "-",
-          "x-esa-request-id": res.headers.get("x-esa-request-id") ?? "-",
+          "x-demo-request-id": res.headers.get("x-demo-request-id") ?? "-",
         },
         body: formatted,
         at: new Date().toISOString().slice(11, 19),

@@ -13,25 +13,13 @@ const INTERESTING_HEADERS = [
   'x-real-ip',
 ];
 
-interface EsaLoadContext {
-  esa?: {
-    context?: {
-      hostname?: string;
-      protocol?: string;
-      clientAddress?: string;
-      traceId?: string;
-    };
-  };
-}
-
 export const meta: MetaFunction = () => [
   { title: 'SSR · ESA Remix Vite Hybrid Rendering Template' },
 ];
 
-export async function loader({ request, context }: LoaderFunctionArgs) {
+export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const name = url.searchParams.get('name')?.trim() || '';
-  const esaCtx = (context as unknown as EsaLoadContext)?.esa?.context;
 
   const headers = INTERESTING_HEADERS.map((key) => ({
     name: key,
@@ -44,12 +32,9 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     name,
     url: url.href,
     nodeVersion: process.version,
-    esaContext: {
-      hostname: esaCtx?.hostname ?? url.host,
-      protocol: esaCtx?.protocol ?? url.protocol.replace(':', ''),
-      clientAddress: esaCtx?.clientAddress ?? request.headers.get('x-real-ip') ?? '127.0.0.1',
-      traceId: esaCtx?.traceId ?? '(none)',
-    },
+    host: url.host,
+    protocol: url.protocol,
+    clientAddress: request.headers.get('x-real-ip') ?? '(not present)',
     headers,
   };
 }
@@ -102,7 +87,7 @@ export default function SsrPage() {
             {t('ssr.clientIp')}
           </div>
           <div className="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
-            {loaderData.esaContext.clientAddress}
+            {loaderData.clientAddress}
           </div>
         </div>
       </section>
@@ -155,12 +140,12 @@ export default function SsrPage() {
             <div className="break-all text-[var(--ink)] sm:col-span-9">{loaderData.url}</div>
           </div>
           <div className="grid gap-1 px-5 py-2.5 sm:grid-cols-12 sm:gap-4">
-            <div className="text-[var(--ink-muted)] sm:col-span-3">context.esa.hostname</div>
-            <div className="text-[var(--ink)] sm:col-span-9">{loaderData.esaContext.hostname}</div>
+            <div className="text-[var(--ink-muted)] sm:col-span-3">url.host</div>
+            <div className="text-[var(--ink)] sm:col-span-9">{loaderData.host}</div>
           </div>
           <div className="grid gap-1 px-5 py-2.5 sm:grid-cols-12 sm:gap-4">
-            <div className="text-[var(--ink-muted)] sm:col-span-3">context.esa.protocol</div>
-            <div className="text-[var(--ink)] sm:col-span-9">{loaderData.esaContext.protocol}</div>
+            <div className="text-[var(--ink-muted)] sm:col-span-3">url.protocol</div>
+            <div className="text-[var(--ink)] sm:col-span-9">{loaderData.protocol}</div>
           </div>
         </div>
       </section>

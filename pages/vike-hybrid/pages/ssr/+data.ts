@@ -11,18 +11,10 @@ const INTERESTING_HEADERS = [
   'x-real-ip',
 ];
 
-interface EsaEdgeCtx {
-  hostname?: string;
-  protocol?: string;
-  clientAddress?: string;
-  traceId?: string;
-}
-
 export async function data(pageContext: PageContextServer) {
   const url = new URL(pageContext.urlOriginal, 'http://localhost');
   const name = (pageContext.urlParsed?.search?.name ?? url.searchParams.get('name') ?? '').trim();
   const rawHeaders = pageContext.headers ?? {};
-  const esaCtx = (pageContext as unknown as { esa?: EsaEdgeCtx }).esa;
 
   const headers = INTERESTING_HEADERS.map((key) => ({
     name: key,
@@ -35,12 +27,9 @@ export async function data(pageContext: PageContextServer) {
     name,
     url: pageContext.urlOriginal,
     nodeVersion: process.version,
-    esaContext: {
-      hostname: esaCtx?.hostname ?? rawHeaders['host'] ?? url.host,
-      protocol: esaCtx?.protocol ?? rawHeaders['x-forwarded-proto'] ?? 'http',
-      clientAddress: esaCtx?.clientAddress ?? rawHeaders['x-real-ip'] ?? '127.0.0.1',
-      traceId: esaCtx?.traceId ?? '(none)',
-    },
+    host: rawHeaders.host ?? '(not present)',
+    protocol: rawHeaders['x-forwarded-proto'] ?? '(not present)',
+    clientAddress: rawHeaders['x-real-ip'] ?? '(not present)',
     headers,
   };
 }

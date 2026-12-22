@@ -23,7 +23,7 @@ const getSsrSnapshot = createServerFn({ method: 'GET' })
   });
 
 export const Route = createFileRoute('/ssr')({
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): { name?: string } => ({
     name: typeof search.name === 'string' ? search.name : undefined,
   }),
   loaderDeps: ({ search }) => ({ name: search.name }),

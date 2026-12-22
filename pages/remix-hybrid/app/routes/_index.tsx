@@ -1,5 +1,5 @@
 import type { MetaFunction } from '@remix-run/node';
-import { Link, useLoaderData } from '@remix-run/react';
+import { Link } from '@remix-run/react';
 import { useState } from 'react';
 import { useLocale } from '../i18n/LocaleProvider';
 import type { MessageKey } from '../i18n/messages';
@@ -8,12 +8,6 @@ export const meta: MetaFunction = () => [
   { title: 'ESA Remix Vite Hybrid Rendering Template' },
 ];
 
-export function loader() {
-  return {
-    builtAt: __BUILD_TIME__,
-  };
-}
-
 const ROUTES: Array<{
   path: string;
   modeKey: MessageKey;
@@ -21,13 +15,6 @@ const ROUTES: Array<{
   directive: string;
   summaryKey: MessageKey;
 }> = [
-  {
-    path: '/ssg',
-    modeKey: 'overview.route.ssg.mode',
-    badgeClass: 'bg-stone-100 text-stone-700 border-stone-200',
-    directive: 'Vite define + immutable cache',
-    summaryKey: 'overview.route.ssg.summary',
-  },
   {
     path: '/isr',
     modeKey: 'overview.route.isr.mode',
@@ -66,7 +53,6 @@ const ROUTES: Array<{
 ];
 
 export default function HomePage() {
-  const loaderData = useLoaderData<typeof loader>();
   const { t } = useLocale();
   const [probing, setProbing] = useState(false);
   const [probeOutput, setProbeOutput] = useState<string | null>(null);
@@ -172,9 +158,6 @@ export default function HomePage() {
 
         <div className="build-details">
           <span>{t('overview.metaIndexMode')}</span>
-          <span>
-            {t('overview.metaBuilt')} {loaderData.builtAt}
-          </span>
           <span>{t('overview.metaFramework')}</span>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import staticArchitecture from "../assets/static-architecture.png";
 import { T } from "../i18n/LocaleProvider";
-import { ExactNextImage } from "./ExactNextImage";
+import Image from "next/image";
 import { ImageComparisonLab } from "./ImageComparisonLab";
 import { ImageTelemetry } from "./ImageTelemetry";
 
@@ -62,7 +62,7 @@ export default function ImageOptimizationPage() {
             <T k="image.card1.desc3" />
           </p>
           <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
-            <ExactNextImage
+            <Image
               id="img-remote"
               src={REMOTE_IMAGE_URL}
               alt="Remote PNG image optimized by Next.js"
@@ -89,7 +89,7 @@ export default function ImageOptimizationPage() {
             <T k="image.card2.desc2" />
           </p>
           <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
-            <ExactNextImage
+            <Image
               id="img-static"
               src={staticArchitecture}
               alt="Statically imported architectural study optimized by Next.js"
@@ -117,7 +117,7 @@ export default function ImageOptimizationPage() {
             <T k="image.card3.desc2" />
           </p>
           <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
-            <ExactNextImage
+            <Image
               id="img-relative"
               src="/images/public-horizon.png"
               alt="Public relative path horizon study optimized by Next.js"

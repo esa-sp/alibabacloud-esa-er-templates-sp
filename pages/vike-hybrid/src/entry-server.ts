@@ -7,7 +7,7 @@ import {
 } from './notes.js';
 
 export default {
-  async fetch(request: Request, ctx?: Record<string, unknown>): Promise<Response> {
+  async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
 
@@ -97,7 +97,6 @@ export default {
     const pageContext = await renderPage({
       urlOriginal: url.pathname + url.search,
       headersOriginal: request.headers,
-      esa: ctx,
     });
 
     const { httpResponse } = pageContext;

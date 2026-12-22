@@ -19,7 +19,7 @@ function StageCard(props: { index: number; ms: number }) {
       <Suspense fallback={<div class="mt-3 font-mono text-xs text-[var(--ink-muted)]">{t(`Streaming (~${props.ms} ms)...`, `流式传输中（约 ${props.ms} ms）...`)}</div>}>
         <Show when={res()}>
           {(data) => (
-            <dl class="mt-3 mb-0 space-y-1.5 font-mono text-xs">
+            <dl data-stage={data().index} class="mt-3 mb-0 space-y-1.5 font-mono text-xs">
               <div class="flex justify-between">
                 <dt class="text-[var(--ink-muted)]">{t('Delay', '模拟耗时')}</dt>
                 <dd class="m-0 text-[var(--ink)]">{data().ms} ms</dd>

@@ -71,7 +71,7 @@ async function executeRequest(method: "GET" | "POST") {
       headers: {
         "content-type": res.headers.get("content-type") ?? "-",
         "cache-control": res.headers.get("cache-control") ?? "-",
-        "x-esa-request-id": res.headers.get("x-esa-request-id") ?? "-",
+        "x-demo-request-id": res.headers.get("x-demo-request-id") ?? "-",
         "x-esa-template": res.headers.get("x-esa-template") ?? "-",
       },
       body: formatted,

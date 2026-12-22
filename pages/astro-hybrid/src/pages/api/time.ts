@@ -22,7 +22,7 @@ export const GET: APIRoute = ({ url }) => {
       headers: {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-store",
-        "X-ESA-Request-Id": requestId,
+        "X-Demo-Request-Id": requestId,
       },
     }
   );

@@ -4,6 +4,14 @@ import { nitro } from 'nitro/vite';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // Share one snapshot across Nitro prerendering and Solid's client-side navigation.
+  define: {
+    __SSG_SNAPSHOT__: JSON.stringify({
+      builtAt: new Date().toISOString(),
+      buildId: crypto.randomUUID().slice(0, 8),
+      runtime: `Node ${process.version}`,
+    }),
+  },
   plugins: [
     tailwindcss(),
     solidStart(),
@@ -22,7 +30,7 @@ export default defineConfig({
         },
       },
       prerender: {
-        routes: ['/ssg'],
+        routes: ['/ssg/'],
       },
     }),
   ],

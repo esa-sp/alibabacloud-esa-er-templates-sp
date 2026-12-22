@@ -7,7 +7,7 @@ const ROUTES = [
     mode: 'SSG',
     modeZh: 'SSG',
     badgeClass: 'bg-stone-100 text-stone-700 border-stone-200',
-    directive: 'nitro({ prerender: { routes: ["/ssg"] } })',
+    directive: 'nitro({ prerender: { routes: ["/ssg/"] } })',
     summary: 'Prerendered statically at build time into edge assets/.',
     summaryZh: '构建期由 Nitro 静态预渲染至边缘 assets/ 目录。',
   },

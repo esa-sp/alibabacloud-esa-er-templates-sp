@@ -41,6 +41,15 @@ Additional templates for the pre-release environment:
 - [SvelteKit Hybrid Rendering](./pages/sveltekit-hybrid/README.md)
 - [TanStack Start Hybrid Rendering](./pages/tanstack-start-hybrid/)
 - [Vike Hybrid Rendering](./pages/vike-hybrid/)
+- [Next.js Official Starter](./pages/nextjs-official/)
+- [Astro Official Starter](./pages/astro-official/)
+- [Nuxt Official Starter](./pages/nuxt-official/)
+- [React Router Official Starter](./pages/react-router-official/)
+- [Remix Official Starter](./pages/remix-official/)
+- [SolidStart Official Starter](./pages/solidstart-official/)
+- [SvelteKit Official Starter](./pages/sveltekit-official/)
+- [TanStack Start Official Starter](./pages/tanstack-start-official/)
+- [Vike Official Starter](./pages/vike-official/)
 
 Each folder is a standalone project with its own `esa.jsonc`. Use its folder name as `TemplateName`.
 

@@ -14,3 +14,7 @@ src/.DS_Store
 !pages/sveltekit-hybrid/src/
 !pages/tanstack-start-hybrid/src/
 !pages/vike-hybrid/src/
+!pages/astro-official/src/
+!pages/solidstart-official/src/
+!pages/sveltekit-official/src/
+!pages/tanstack-start-official/src/

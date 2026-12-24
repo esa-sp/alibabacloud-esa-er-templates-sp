@@ -4,13 +4,16 @@ import { IsrHeadersInspector } from '../../src/components/IsrHeadersInspector';
 import { useLocale } from '../../src/i18n/LocaleProvider';
 import type { Data } from './+data';
 
-const CODE_SNIPPET = `// src/entry-server.ts
-const headers = new Headers(httpResponse.headers);
-if (pathname === '/isr' || pathname === '/isr/index.pageContext.json') {
-  headers.set('CDN-Cache-Control', 'public, max-age=10, stale-while-revalidate=60');
-  headers.set('Cache-Control', 'public, max-age=0, s-maxage=10, stale-while-revalidate=60');
-  headers.set('Cache-Tag', 'isr-demo');
-}`;
+const CODE_SNIPPET = `// +server.ts
+app.use('*', async (c, next) => {
+  await next();
+  if (c.res.status !== 200) return;
+  if (c.req.path === '/isr' || c.req.path === '/isr/index.pageContext.json') {
+    c.header('CDN-Cache-Control', 'public, max-age=10, stale-while-revalidate=60');
+    c.header('Cache-Control', 'public, max-age=0, s-maxage=10, stale-while-revalidate=60');
+    c.header('Cache-Tag', 'isr-demo');
+  }
+});`;
 
 export default function Page() {
   const data = useData<Data>();

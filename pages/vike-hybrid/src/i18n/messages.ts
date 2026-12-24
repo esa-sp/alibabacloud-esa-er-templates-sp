@@ -26,7 +26,7 @@ const en = {
   'overview.title': 'Vike',
   'overview.description':
     'Compare React pages rendered at build time, on the server and in the browser.',
-  'overview.metaIndexMode': 'Integration: vike build + Web Fetch entry-server',
+  'overview.metaIndexMode': 'Integration: Vike + Hono (+server.ts)',
   'overview.metaBuilt': 'Rendered:',
   'overview.metaFramework': 'ESA Pages · Zero configuration',
   'overview.matrixHeading': 'Rendering Mode Matrix',
@@ -50,7 +50,7 @@ const en = {
     'stream: "web" + react-streaming useAsync() progressively streams three Suspense boundaries over HTTP chunks.',
   'overview.route.api.mode': 'API',
   'overview.route.api.summary':
-    'Web Fetch handlers in src/entry-server.ts for GET /api/time and POST /api/echo (SHA-256).',
+    'Hono routes in +server.ts for GET /api/time and POST /api/echo (SHA-256).',
   'overview.route.actions.mode': 'Actions',
   'overview.route.actions.summary':
     'Server mutations via POST /api/notes persisting structured notes in an HttpOnly cookie.',
@@ -78,7 +78,7 @@ const en = {
   'isr.badge': 'ISR · Header-Driven',
   'isr.title': 'Incremental Static Regeneration (Standard HTTP Headers)',
   'isr.description':
-    'src/entry-server.ts sets CDN-Cache-Control and Cache-Tag for /isr and /isr/index.pageContext.json. Both responses stay fresh for 10 seconds and can be served for another 60 seconds during background refresh.',
+    '+server.ts sets CDN-Cache-Control and Cache-Tag for /isr and /isr/index.pageContext.json. Both responses stay fresh for 10 seconds and can be served for another 60 seconds during background refresh.',
   'isr.cachedSnapshot': 'Cached Snapshot (UTC)',
   'isr.generationId': 'Generation ID',
   'isr.sharedCacheTtl': 'Shared Cache Policy',
@@ -133,7 +133,7 @@ const en = {
   'api.badge': 'API · Web Fetch Handlers',
   'api.title': 'Vike Server API Endpoints',
   'api.description':
-    'Interactive console for GET /api/time and POST /api/echo implemented inside src/entry-server.ts alongside Vike renderPage().',
+    'Interactive console for GET /api/time and POST /api/echo implemented inside +server.ts using Hono.',
   'api.getHeading': 'GET /api/time',
   'api.getDesc': 'Returns live server timestamp, Node runtime info, and request UUID.',
   'api.getButton': 'Send GET Request',
@@ -148,7 +148,7 @@ const en = {
   'actions.directive': '+data.ts · POST /api/notes · Set-Cookie (HttpOnly)',
   'actions.title': 'Server Mutations & Cookie Persistence',
   'actions.description':
-    'Submits form payloads to POST /api/notes inside src/entry-server.ts, persisting notes in an HttpOnly cookie (esa_vike_notes) read back by pages/actions/+data.ts on SSR.',
+    'Submits form payloads to POST /api/notes inside +server.ts, persisting notes in an HttpOnly cookie (esa_vike_notes) read back by pages/actions/+data.ts on SSR.',
   'actions.httpsNotice':
     'Use HTTPS on the deployed site. Over HTTP, notes may disappear after a reload because the browser cannot save the secure cookie.',
   'actions.formHeading': 'Append a Note',
@@ -193,7 +193,7 @@ const zh: Record<MessageKey, string> = {
   'overview.title': 'Vike',
   'overview.description':
     '对比 React 页面在构建时、服务端和浏览器中渲染的效果。',
-  'overview.metaIndexMode': '接入方式：vike build + Web Fetch entry-server',
+  'overview.metaIndexMode': '接入方式：Vike + Hono (+server.ts)',
   'overview.metaBuilt': '渲染时间：',
   'overview.metaFramework': 'ESA Pages · 零配置接入',
   'overview.matrixHeading': '渲染模式路由矩阵',
@@ -217,7 +217,7 @@ const zh: Record<MessageKey, string> = {
     'stream: "web" + react-streaming useAsync() 渐进式流式下发三个 React <Suspense> 区块。',
   'overview.route.api.mode': 'API',
   'overview.route.api.summary':
-    '在 src/entry-server.ts 中通过标准 Web Fetch 处理 GET /api/time 与 POST /api/echo（计算 SHA-256）。',
+    '在 +server.ts 中通过 Hono 处理 GET /api/time 与 POST /api/echo（计算 SHA-256）。',
   'overview.route.actions.mode': '表单动作',
   'overview.route.actions.summary':
     '通过 POST /api/notes 将结构化笔记写入 HttpOnly Cookie，并在 SSR 阶段由 +data.ts 读取回显。',
@@ -244,7 +244,7 @@ const zh: Record<MessageKey, string> = {
   'isr.badge': 'ISR · 标准 HTTP 响应头',
   'isr.title': '增量静态再生（标准 HTTP 响应头驱动）',
   'isr.description':
-    'src/entry-server.ts 为 /isr 和 /isr/index.pageContext.json 设置 CDN-Cache-Control 和 Cache-Tag。两份响应的缓存有效期均为 10 秒，之后的 60 秒内可在后台更新时继续返回旧内容。',
+    '+server.ts 为 /isr 和 /isr/index.pageContext.json 设置 CDN-Cache-Control 和 Cache-Tag。两份响应的缓存有效期均为 10 秒，之后的 60 秒内可在后台更新时继续返回旧内容。',
   'isr.cachedSnapshot': '缓存快照时间 (UTC)',
   'isr.generationId': '快照生成 ID',
   'isr.sharedCacheTtl': '共享缓存策略',
@@ -299,7 +299,7 @@ const zh: Record<MessageKey, string> = {
   'api.badge': 'API · Web Fetch 接口',
   'api.title': 'Vike 服务端 API 端点',
   'api.description':
-    '交互测试在 src/entry-server.ts 中与 Vike renderPage() 并行实现的 GET /api/time 与 POST /api/echo 接口。',
+    '交互测试在 +server.ts 中通过 Hono 实现的 GET /api/time 与 POST /api/echo 接口。',
   'api.getHeading': 'GET /api/time',
   'api.getDesc': '返回当前服务端 UTC 时间、Node 运行时版本与随机请求 ID。',
   'api.getButton': '发起 GET 请求',
@@ -314,7 +314,7 @@ const zh: Record<MessageKey, string> = {
   'actions.directive': '+data.ts · POST /api/notes · Set-Cookie (HttpOnly)',
   'actions.title': '服务端表单提交与 Cookie 持久化',
   'actions.description':
-    '向 src/entry-server.ts 中的 POST /api/notes 提交表单数据，将笔记持久化在 HttpOnly Cookie (esa_vike_notes) 中，并在 SSR 时由 pages/actions/+data.ts 读取渲染。',
+    '向 +server.ts 中的 POST /api/notes 提交表单数据，将笔记持久化在 HttpOnly Cookie (esa_vike_notes) 中，并在 SSR 时由 pages/actions/+data.ts 读取渲染。',
   'actions.httpsNotice':
     '部署后请使用 HTTPS 访问。通过 HTTP 访问时，浏览器无法保存带 Secure 标记的 Cookie，刷新后笔记可能会消失。',
   'actions.formHeading': '添加一条笔记',

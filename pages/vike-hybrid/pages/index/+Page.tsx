@@ -43,7 +43,7 @@ const ROUTES: Array<{
     path: '/api-demo',
     modeKey: 'overview.route.api.mode',
     badgeClass: 'bg-zinc-100 text-zinc-800 border-zinc-200',
-    directive: 'entry-server.ts (/api/time, /api/echo)',
+    directive: '+server.ts (/api/time, /api/echo)',
     summaryKey: 'overview.route.api.summary',
   },
   {

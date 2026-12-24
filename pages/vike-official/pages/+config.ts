@@ -10,6 +10,7 @@ const config: Config = {
   description: "Demo showcasing Vike",
 
   extends: [vikeReact],
+  server: true,
 };
 
 export default config;
